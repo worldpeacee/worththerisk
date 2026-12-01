@@ -294,52 +294,6 @@
 
 <section id="scatter-{animal}" class="scatter" bind:this={container}>
     <div class="chart-wrapper">
-        <h4>Individual wines</h4>
-        <div class="deets">
-            <p>Now showing <span class="bold">{pluralize(animal)}</span>
-                {#if subgroup !== undefined && clickedAnimal == animal.replace(/[^a-zA-Z0-9]/g, "")}
-                    <span class="subgroup-span">
-                        <Icon name="chevron-right" size={"16px"} rotation={0}/>
-                        {#if finalAnimal == undefined}
-                            <span class="bold">{pluralize(subgroup)}</span>
-                        {:else}
-                            <span class="bold">{pluralize(finalAnimal)}</span>
-                        {/if}
-                    </span>
-                {/if}
-            </p>
-            <button id="refesh-btn" on:click={resetClick}>
-                <span class="icon">
-                    {@html refresh}
-                </span>
-                Reset wines
-            </button>
-        </div>
-        <div class="chart-container" id="scatterplot" style="pointer-events:none">
-            {#if $cardsScrollTrigger}
-                <LayerCake
-                    padding={{ top: 20, right: 0, bottom: 20, left: 0 }}
-                    x={xKey}
-                    y={yKey}
-                    data={chartData}
-                    xDomain={[2, 5]}
-                    yDomain={[0, 150]}
-                >
-                    <Svg>
-                        <AxisX 
-                            gridlines={true} 
-                            ticks={7}
-                        />
-                        <AxisY 
-                            gridlines={true} 
-                            ticks={3} />
-                        <ScatterSvg />
-                        <Voronoi />
-                    </Svg>
-                </LayerCake>
-        {/if}
-        </div>
-    </div>
 </section>
 
 <style>

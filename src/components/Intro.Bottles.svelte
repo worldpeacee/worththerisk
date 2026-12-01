@@ -68,11 +68,9 @@
             <SpinningBottle 
                 on:bottleClicked={handleBottleClick}
                 bind:this={bottleRefs[i]}
-                scrollIndex={scrollIndex}
                 bottleSize={bottleSizes[i]}
                 bottleIndex={i}
                 wineData={wine}
-                outroVisible={false}
                 containerDimensions={{bottlesWidth, bottlesHeight}}
                 {scrollyContainer}
                 bottlePosLeft={

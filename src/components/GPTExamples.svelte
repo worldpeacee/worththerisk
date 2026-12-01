@@ -9,38 +9,38 @@
    const correctData = [
        {
            img: "3216207",
-           text: "The image on the wine label features a <span class='correct-prompt'>duck</span>, which is an animal."
+           text: "The <span class=bold style='color: #EB5F69;'>amygdala</span>, blossoming from the Greek word for almond, helps process emotionally significant information, including potential threats. It straddles the brain's instinctual responses of the hypothalamus and the decision-making of the prefrontal cortex."
        },
        {
            img: "151590018",
-           text: "There is an image of a <span class='correct-prompt'>bird</span> on this wine label, identified as a 'Gruccione' (<span class='correct-prompt'>European Bee-eater</span>..."
+           text: "When the amygdala senses a threat, it alerts the <span class=bold style='color: #EB5F69;'>hypothalamus</span> to trigger the autonomic nervous system (ANS). Your heart rate and breathing surge, while non-essential systems like digestion slow down."
        },
        {
            img: "155725899",
-           text: "The image on the wine label appears to depict a stylized <span class='correct-prompt'>peacock</span>..."
+           text: "The <span class=bold style='color: #F9B347;'>prefrontal cortex</span> is responsible for planning, judgement, and decision-making. Under high arousal, the neural firing from the amygdala eclipses the prefrontal cortex. Because the logical brain can't keep up with the emotional surge, flight-or-flight takes control."
        },
        {
            img: "168501049",
-           text: "...There is an illustration of a <span class='correct-prompt'>bird</span> in flight at the top of the label..."
+           text: "Before you take a risk, the <span class=bold style='color: #EB5F69;'>ventral striatum</span> weighs the potential reward and drives the urge to go for it. Surviving the danger then triggers a rush of dopamine, it feels incredible. That learning can make an experience worth repeating."
        }
    ];
 
    const wrongData = [
        {
            img: "163091436",
-           text: "There are <span class='wrong-prompt'>no animals or humans</span> on this wine label. The image prominently features a <span class='wrong-prompt'>hot air balloon</span>...'"
+           text: "Two fleshy peach balloons tucked in your ribs are your <span class=bold style='color: #FB8535;'>lungs</span>. Inside the thoracic cage, millions of microscopic alveoli execute a rapid gas trade, pulling sweet oxygen into the bloodstream while sweeping out carbon dioxide. During a stress response, breathing speeds up to help supply the body with oxygen."
        },
        {
            img: "165679460",
-           text: "...the label clearly displays only branding and product information with <span class='wrong-prompt'>no representations of humans or animals</span>."
+           text: "Lub-dub, lub-dup! Adrenaline binds to <span class=bold style='color: #FCAFC3;'>heart</span> receptors, accelerating your pulse from a normal rate to well over 100 beats per minute. Blood vessels constrict and dilate muscles to spike blood pressure and support rapid movement."
        },
        {
            img: "176113705",
-           text: "...appears to be a stylized, humanoid version of a <span class='wrong-prompt'>mythical creature often known as a 'chupacabra,'</span> and the other is an <span class='wrong-prompt'>anthropomorphic goat</span>... there are <span class='wrong-prompt'>no real animals or humans</span> present..."
+           text: "Forget the romanticization of the heart; the <span class=bold style='color: #68ADF3;'>stomach</span> is much more emotional (I would even say my love language is food!). Once stress hits, blood supply gets instantly diverted to your limbs, stalling digestion and leaving you with that sudden, unmistakable drop in your gut."
        },
        {
            img: "167324613",
-           text: "...The label features some illustrations that resemble <span class='wrong-prompt'>insects</span> around the edges, such as moths or butterflies. I <span class='wrong-prompt'>do not see any animals or humans</span> on this label."
+           text: "Haloing nearly your entire exterior, <span class=bold style='color: #6DDDF9;'>skin</span> protects your internal biology. Eccrine sweat glands burst clammy moisture across your palms and forehead, while tiny arrector pili muscles contract to raise goosebumps, an evolutionary leftover from when raising fur made us look bigger to predators."
        }
    ];
 </script>
@@ -51,9 +51,6 @@
             {#if scrollIndex == 3}
             <div class="example" in:fade={{ duration: 250, delay: i * 250 }} out:fade={{duration: 250}}>
                 <img src={`./assets/images/vivinoLabels/img_${example.img}.png`} alt="Wine label" use:lazyImage />
-                <div class="correct-icon">
-                    <Icon name="check" size={"20px"} rotation={0}/>
-                </div>
                 <p>
                     {@html example.text}
                 </p>
@@ -67,9 +64,6 @@
             {#if scrollIndex == 4}
             <div class="example" in:fade={{ duration: 250, delay: i * 250 }} out:fade={{duration: 250}}>
                 <img src={`./assets/images/vivinoLabels/img_${example.img}.png`} alt="Wine label" use:lazyImage />
-                <div class="wrong-icon">
-                    <Icon name="x" size={"20px"} rotation={0}/>
-                </div>
                 <p>
                     {@html example.text}
                 </p>

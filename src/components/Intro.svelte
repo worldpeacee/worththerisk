@@ -27,7 +27,6 @@
     const steps = copy.steps;
     const storedAnimal = typeof localStorage !== "undefined" ? localStorage.getItem("animalSelected") : null;
     
-    let shouldSpin = [false, false, false, false];
     let scrollIndex;
     let scrollyContainer; // Reference to the Scrolly container
     let scrollY;
@@ -54,28 +53,12 @@
 
         products.forEach((product) => {
             const prodAnimal = product.getAttribute("data-animal");
-            const wineDiv = product.querySelector(".wine");
             if (prodAnimal !== $animalSelected) {
                 product.classList.add("faded");
                 product.style.left = data.startingPos;
             } else {
                 product.classList.remove("faded");
                 product.style.left = "50%";
-            }
-        });
-
-        shouldSpin = Array.from(products).map(
-            (product) => product.style.left === "50%" ? false : true
-        );
-
-        products.forEach((product) => {
-            const wineDiv = product.querySelector(".wine");
-            if (wineDiv) {
-                if (product.style.left === "50%") {
-                    wineDiv.classList.remove("spin");
-                } else {
-                    wineDiv.classList.add("spin");
-                }
             }
         });
     }
@@ -114,14 +97,18 @@
     </div>
     <Scrolly bind:value={scrollIndex} bind:container={scrollyContainer}>
         {#each steps as step, i}
-            <div class="step">
+            <div
+                class="step"
+                class:shorter-reading={i === 5}
+                class:extended-reading={i === 6}
+                class:interview-card-section={i >= 5 && i <= 7}
+            >
                 <div class="step-inner">
                     <p> 
                         {#if i == 1 && $animalSelected && selectedText}
                             {@html selectedText}
                         {:else if i == 5 && $animalSelected}
                             {@html step.value}
-                            Here’s the <span class=selected-animal-span>animal on the wine you picked</span>.
                         {:else if i == 6 && selectedPriceText}
                             {@html step.value}
                             {@html selectedPriceText}
@@ -134,7 +121,7 @@
                                     {#if isMounted}
                                         <p class="instructions">
                                             <span class="tap-icon">{@html tapSVG}</span>
-                                            Tap on a bottle or start scrolling to skip
+                                            Tap your gear or start scrolling to skip
                                         </p>
                                     {:else}
                                         <p class="instructions">
@@ -161,6 +148,24 @@
     on:enter={() => chartScrollTrigger.set(true)}>
     {#each copy.postIntro as graf, i}
         <p class="prose">{@html graf.value}</p>
+        {#if i === 1}
+            <figure class="post-intro-image">
+                <img
+                    src="/assets/images/bridge.png"
+                    alt="Capilano Suspension Bridge over a forested canyon"
+                />
+                <figcaption>Cpilano Suspension Bridge (Goobiebilly, 2018)</figcaption>
+            </figure>
+        {/if}
+        {#if i === 5}
+            <figure class="post-intro-image">
+                <img
+                    src="/assets/images/lisa-thompson.png"
+                    alt="Lisa Thompson climbing a snowy mountain"
+                />
+                <figcaption>Lisa Thompson on K2's summit (Thompson, 2018)</figcaption>
+            </figure>
+        {/if}
     {/each}
 </section>
 
@@ -181,6 +186,24 @@
         color: var(--wine-tan);
         font-size: var(--18px);
         line-height: 1.65;
+    }
+
+    .post-intro-image {
+        margin: 2rem 0;
+    }
+
+    .post-intro-image img {
+        display: block;
+        width: 100%;
+        height: auto;
+    }
+
+    .post-intro-image figcaption {
+        margin-top: 0.5rem;
+        color: var(--wine-tan);
+        font-family: var(--sans);
+        font-size: var(--14px);
+        text-align: center;
     }
 
     .sticky {
@@ -208,6 +231,14 @@
         z-index: 1000;
 	}
 
+    .step.extended-reading {
+        height: 150vh;
+    }
+
+    .step.shorter-reading {
+        height: 115vh;
+    }
+
     .step:first-of-type {
         margin-top: calc(-100svh + 6rem);
     }
@@ -231,6 +262,10 @@
         z-index: 1000;
         margin: 0;
         pointer-events: auto;
+    }
+
+    .step.interview-card-section p {
+        pointer-events: none;
     }
 
     .scroll-hint {
@@ -264,11 +299,31 @@
 
     :global(a.methods-link span) {
         color: var(--wine-gold) !important;
-        text-decoration: underline;
+    }
+
+    :global(a.methods-link) {
+        text-decoration: none !important;
+    }
+
+    :global(a.methods-link span.instructions) {
+        border-bottom: 1px solid currentColor;
+        text-decoration: none !important;
     }
 
     :global(a.methods-link span) {
         color: var(--wine-gold) !important;
+    }
+
+    :global(a.methods-link span.instructions),
+    :global(a.methods-link + span.instructions) {
+        display: inline;
+        padding: 0;
+        white-space: nowrap;
+    }
+
+    :global(a.methods-link + span.instructions) {
+        margin-left: 0.5rem;
+        text-decoration: none;
     }
 
     :global(a.methods-link span:hover) {
@@ -341,10 +396,6 @@
 
     :global(.step p a) {
         color: var(--wine-tan);
-    }
-
-    :global(.step .bold) {
-        font-family: var(--sans);
     }
 
     :global(.step p a:hover) {

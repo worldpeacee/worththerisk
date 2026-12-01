@@ -97,3 +97,7 @@ h5 {
 h6 {
 	font-size: var(--20px, 20px);
 }
+
+.bold {
+	font-weight: 700;
+}

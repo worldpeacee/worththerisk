@@ -335,11 +335,6 @@
         font-family: var(--sans);
     }
 
-    :global(.bold) {
-        font-weight: 700;
-        font-family: var(--sans);
-    }
-
     :global(.slider-span) {
         font-weight: 700;
         font-family: var(--sans);

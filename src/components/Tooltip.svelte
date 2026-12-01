@@ -365,4 +365,7 @@
 			right: 0.5rem;
 		}
 	}
+  :global(.tooltip-container),
+  :global(tooltip),
+  div {display: non !important;}
   </style>
