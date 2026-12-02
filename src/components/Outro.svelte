@@ -46,7 +46,7 @@
             Stone, David, Harding Anna, Hope Bruce, and Slaughter-Mason Samantha. (2008). Exposure Assessment and Risk of Gastrointestinal Illness Among Surfers. <em>Journal of Toxicology and Environmental Health</em>, Part A, 71(24), 1603-1615.
             <a href="https://doi.org/10.1080/15287390802414406">https://doi.org/10.1080/15287390802414406</a>
         <p>
-            Thompson, Lisa. (2018, October 17). K2 [Photograph]. <em>LisaClimbs</em>. <a href="lisaclimbs.com">lisaclimbs.com</a>
+            Thompson, Lisa. (2018, October 17). K2 [Photograph]. <em>LisaClimbs</em>. <a href="https://www./lisaclimbs.com">https://www./lisaclimbs.com</a>
         </p>
     </div>
     <div id="methods">
