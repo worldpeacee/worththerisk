@@ -43,6 +43,9 @@
             Marie, Angie, Stembridge Jeni. (2024). How Getting Diagnosed with Breast Cancer Motivated Lisa Thompson to Climb the Seven Summits. <em>For The Love Of: Trade-offs we make in pursuit of our passions</em>.
             <a href="https://fortheloveofpod.com/episodes/lisathompson/">https://fortheloveofpod.com/episodes/lisathompson/</a>
         <p>
+            Reddinger, Paige. (2021). The Quest for Adrenaline: What Drives Extreme Athletes to Climb Mountains, Kayak Waterfalls and More. Robb Report. 
+            <a href="https://robbreport.com/lifestyle/sports-leisure/what-drives-extreme-athletes-1234608433/">https://robbreport.com/lifestyle/sports-leisure/what-drives-extreme-athletes-1234608433/</a>
+        <p>
             Stone, David, Harding Anna, Hope Bruce, and Slaughter-Mason Samantha. (2008). Exposure Assessment and Risk of Gastrointestinal Illness Among Surfers. <em>Journal of Toxicology and Environmental Health</em>, Part A, 71(24), 1603-1615.
             <a href="https://doi.org/10.1080/15287390802414406">https://doi.org/10.1080/15287390802414406</a>
         <p>
